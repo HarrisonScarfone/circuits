@@ -1,74 +1,47 @@
-# React + TypeScript + Vite
+# Circuit Simulator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive circuit simulator built with React and TypeScript. Design, simulate, and learn about analog, digital, and control system circuits — all in the browser.
 
-Currently, two official plugins are available:
+**Live demo:** [https://harrisonscarfone.github.io/circuits/](https://harrisonscarfone.github.io/circuits/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **Schematic editor** — drag-and-drop components onto a grid canvas, wire them together with auto-connecting Manhattan routing
+- **Analog simulation** — MNA (Modified Nodal Analysis) solver for resistors, capacitors, inductors, diodes, BJTs, MOSFETs, op-amps, and more
+- **Digital simulation** — combinational and sequential logic with AND, OR, NAND, XOR, flip-flops, latches, counters, registers, ROM, muxes, decoders, and encoders
+- **Control systems** — block-diagram simulation with PID controllers, transfer functions, summing junctions, delays, and saturation blocks
+- **Step-by-step solver** — walks through circuit analysis showing intermediate equations and Thevenin equivalents
+- **Guided lessons** — interactive lessons covering analog fundamentals, digital logic, and control theory with formulas, quizzes, and working circuits
+- **Practice problems** — auto-generated problems with solution checking
+- **Oscilloscope** — time-domain waveform display for transient and digital simulations
+- **Prebuilt circuits** — 40+ example circuits across all three domains ready to load and explore
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React 19 + TypeScript 5.9
+- Vite 7
+- Zustand for state management
+- Plotly.js for waveform plotting
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Development
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Build
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
+npm run preview
 ```
-# Circuits
+
+## Deployment
+
+The app auto-deploys to GitHub Pages on every push to `main` via the workflow in `.github/workflows/deploy.yml`.
+
+To enable GitHub Pages for your fork:
+
+1. Go to **Settings → Pages**
+2. Set **Source** to **GitHub Actions**
