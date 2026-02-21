@@ -36,12 +36,3 @@ npm run dev
 npm run build
 npm run preview
 ```
-
-## Deployment
-
-The app auto-deploys to GitHub Pages on every push to `main` via the workflow in `.github/workflows/deploy.yml`.
-
-To enable GitHub Pages for your fork:
-
-1. Go to **Settings → Pages**
-2. Set **Source** to **GitHub Actions**
